@@ -1,0 +1,37 @@
+{
+  "name": "viral-animated-video-generator",
+  "version": "2.0.0",
+  "description": "Reference-driven AI Agent Skill for generating viral 30-90s vertical (9:16, 1080x1920) 2D anime-parody comedy-action shorts, YouTube Shorts, and Instagram Reels with original characters, sakuga tonal shifts, Edge-TTS voiceover, and FFmpeg/pycairo compositing.",
+  "keywords": [
+    "viral-animated-video-generator",
+    "agent-skills",
+    "skills-sh",
+    "ai-video-generator",
+    "animated-shorts",
+    "youtube-shorts",
+    "instagram-reels",
+    "2d-animation",
+    "anime-shorts",
+    "sakuga",
+    "edge-tts",
+    "ffmpeg",
+    "pycairo",
+    "claude-code",
+    "antigravity",
+    "cursor"
+  ],
+  "homepage": "https://github.com/Dibakar49/viral-animated-video-generator#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dibakar49/viral-animated-video-generator.git"
+  },
+  "license": "MIT",
+  "author": "Dibakar49",
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "references/",
+    "assets/"
+  ]
+}

@@ -1,6 +1,6 @@
 ---
-name: ai-animated-shorts
-description: Produce 30-90s vertical (9:16, 1080x1920) 2D anime-parody comedy-action animated shorts driven by 48 visual reference frames and a style bible. Use when the user asks to create an AI animated short, Instagram Reel, YouTube Short, viral explainer video, app promo animation, or 2D comedy-action story with expressive original characters, pastel stage comedy beats, sudden sakuga tonal shifts, B&W impact cuts, and broadcast-grade voiceover/BGM/SFX.
+name: viral-animated-video-generator
+description: Viral Animated Video Generator — produce 30-90s vertical (9:16, 1080x1920, 30fps) 2D anime-parody comedy-action animated shorts, YouTube Shorts, Instagram Reels, TikToks, and app promo animations driven by 48 reference frames and a style bible. Use when the user asks to generate a viral animated video, vertical cartoon short, animated explainer, product promo reel, or AI storytelling short with original cel-shaded characters, squash-and-stretch motion, sakuga tonal shifts, B&W impact cuts, and broadcast-grade voiceover/BGM/SFX.
 license: MIT
 metadata:
   author: Dibakar49
@@ -8,12 +8,14 @@ metadata:
   aspect_ratio: "9:16 (1080x1920)"
   fps: "30"
 tags:
+  - viral-animated-video-generator
   - ai-animated-shorts
   - animation
   - animated-shorts
   - vertical-video
   - youtube-shorts
   - instagram-reels
+  - tiktok-automation
   - 2d-animation
   - anime
   - sakuga
@@ -22,7 +24,7 @@ tags:
   - pycairo
 ---
 
-# AI Animated Shorts — 2D Anime Comedy-Action Studio
+# Viral Animated Video Generator — 2D Anime Comedy-Action Short Studio
 
 A reference-driven framework for producing high-retention, viral **30–90s vertical (9:16, `1080×1920`)** 2D animated shorts. Instead of rigid code templates, every visual decision is governed by the 48 analyzed reference frames in `references/frames/`, `references/FRAME_ANALYSIS.md`, and `references/STYLE_BIBLE.md`.
 
