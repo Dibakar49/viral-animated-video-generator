@@ -1,0 +1,26 @@
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated video/audio renders & temporary working files
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.aac
+*.ogg
+*.vtt
+*.log
+audio_chunks/
+qa_frames/
+render_frames/
+chunks*/
+*_script_timing.json
+script_*.txt
+
+# OS files
+.DS_Store
+Thumbs.db

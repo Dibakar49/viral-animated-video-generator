@@ -1,0 +1,45 @@
+name: Validate Agent Skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate SKILL.md frontmatter and markdown links
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+
+          with open("SKILL.md", "r", encoding="utf-8") as f:
+              text = f.read()
+
+          lines = text.splitlines()
+          assert len(lines) < 500, f"SKILL.md too long ({len(lines)} lines)"
+
+          m = re.match(r"^---\n(.*?)\n---\n", text, re.DOTALL)
+          assert m, "Missing YAML frontmatter in SKILL.md"
+          fm = m.group(1)
+
+          name_m = re.search(r"^name:\s*(.+)$", fm, re.MULTILINE)
+          assert name_m, "Missing name in SKILL.md frontmatter"
+          name = name_m.group(1).strip()
+          assert re.match(r"^[a-z0-9-]{1,64}$", name), f"Invalid skill name: {name}"
+          assert re.search(r"^description:\s*.+$", fm, re.MULTILINE), "Missing description"
+
+          for md_file in ["SKILL.md", "README.md"]:
+              with open(md_file, "r", encoding="utf-8") as f:
+                  md = f.read()
+              for link in re.findall(r"\[[^\]]+\]\(([^)#]+)\)", md):
+                  if link.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  target = os.path.normpath(link.lstrip("./"))
+                  assert os.path.exists(target), f"Broken link in {md_file}: {link}"
+
+          print("All skill validation checks passed!")
+          PY

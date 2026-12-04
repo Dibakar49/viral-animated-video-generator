@@ -1,166 +1,117 @@
 ---
-name: cartoon-3d-short
-description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
+name: animated-comedy-action-short
+description: Produce 30-90s vertical (9:16, 1080x1920) 2D anime-parody comedy-action animated shorts driven by 48 visual reference frames and a style bible. Use when the user asks to create an animated short, Instagram Reel, YouTube Short, viral explainer video, app promo animation, or 2D comedy-action story with expressive original characters, pastel stage comedy beats, sudden sakuga tonal shifts, B&W impact cuts, and broadcast-grade voiceover/BGM/SFX.
+license: MIT
+metadata:
+  author: Dibakar49
+  version: "2.0.0"
+  aspect_ratio: "9:16 (1080x1920)"
+  fps: "30"
+tags:
+  - animation
+  - animated-shorts
+  - vertical-video
+  - youtube-shorts
+  - instagram-reels
+  - 2d-animation
+  - anime
+  - sakuga
+  - edge-tts
+  - ffmpeg
+  - pycairo
 ---
 
-# Cartoon 3D story short (three.js + Remotion)
+# 2D Anime-Parody Comedy-Action Short Studio
 
-Proven example: **The Bridge That Fell for a Song**. It is an original 67 s short about the 1831 Broughton bridge and 74 soldiers marching in step.
-- Code: `src/videos/bridge/` of your Remotion project (composition `BridgeShort`, 1080x1920, 30 fps).
-- Script, voice and sound: `~/bridge-short/`.
-- Style research: `references/`.
+A reference-driven framework for producing high-retention, viral **30–90s vertical (9:16, `1080×1920`)** 2D animated shorts. Instead of rigid code templates, every visual decision is governed by the 48 analyzed reference frames in `references/frames/`, `references/FRAME_ANALYSIS.md`, and `references/STYLE_BIBLE.md`.
 
-The style reference is a channel studied privately (`references/`: STYLE_BIBLE.md, reports/*.md, frames/).
-- Those videos are private study material. Never upload, publish or send them.
-- Never copy their scripts, characters or shots. Story, characters and voice are always OUR OWN.
-- Never say the channel's name in a voice-over or description.
+---
 
-User rules that apply:
-- No captions or labels in the video.
-- English only.
-- Voice: one steady tone.
-- Jokes are researched real facts.
-- Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
-- Final export 2K vertical: 1440x2560, `--scale 1.3333`.
-- Opus max verifies every check.
-- Save after every step.
-- "Just do it" once the script is approved.
+## Core Style & Aesthetic Rules (Must Follow)
 
-## Pipeline
-1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
-   - Write the facts with their source at the top of `SCRIPT.md`.
-2. **Script** (~3.7 words/s, 55-70 s). Beat formula from the bridge short:
-   - **Hook:** the absurd fact in one line ("Seventy-four soldiers knocked down an iron bridge just by walking across it.").
-   - **Setting:** year, place, pride.
-   - **Action:** escalation over three or four beats, each a little bigger.
-   - **Snap:** the moment it breaks.
-   - **Deadpan double line:** "Luckily ... / Unluckily ...".
-   - **Explanation:** one physics idea through an everyday analogy (the kid on a swing).
-   - **Consequence:** the rule it created.
-   - **Callback twist:** the ending.
-   - Never describe on screen what the viewer already sees.
-3. **Voice.** Record or generate `voice.wav`, then make its word timings `words.json` (any speech-to-text with word times).
-   - Put them in the project folder, e.g. `~/bridge-short/voice/`.
-   - Hand-fix the word timings. Everything is timed to words.json.
-4. **Shot plan** in `story.ts`: copy `templates/bridge/` (the final bridge source, same as `src/videos/bridge/` of your Remotion project) to `src/videos/<name>/`, register a new composition next to `BridgeShort` in `src/Root.tsx`, and rename it.
-   - `SHOTS`: id, a/b frames, light day/golden, crowd mode, `tau` story time.
-   - `XFADE`: crossfades at place/time changes.
-   - `FLASH_AT`: a white flash after the hook.
-   - `CAMS`: per-shot keys `{f, dur?, cut?, s: f => {pos, look, fov, roll}}`.
-   - `KICKS`: impact flip-shakes.
-   - `DOF`/`dofAt`: lens blur per beat.
-   - `FOREGROUND`: near framing props.
-   - Every visual reaction lands 0-3 frames before its word.
-5. **World.**
-   - `lights.ts`: LIGHTS plus the LOOK sky/river/cloud palette per light.
-   - `shade.ts`: two-tone shading and `untone()`.
-   - `build.ts`: town, houses and Kenney CC0 kit props, recoloured, with sight-line culling of anything blocking a camera.
-   - `paint.ts`: HD Canvas2D painted textures with seams painted in as dark tints.
-   - `world.ts`: sky shader, fog = horizon colour, river, per-frame posing, sun frozen per shot and camera-relative.
-6. **Characters.**
-   - `toon.ts`: the Canvas2D `Pen` drawing API, 600x1000 design canvas, soles at y = 975, bean heads, stick limbs, plum variable-width outline, face library.
-   - `cast.ts`: camera-facing billboards, crowds, effect cards, blinks, walk cycles. All billboards go on the `NOINK` layer.
-   - `cardshade.ts`: cards lit by the scene light, no emissive.
-7. **Post** (`Bridge.tsx` + `ink.ts` + `lensblur.ts` + `grade.ts`).
-   - Composer order: ink → lens pre → lens main → bloom → NEUTRAL tone map → grade (MSAA 4).
-   - Every pixel parameter scales with output height / 1920.
-8. **Sound** (`~/bridge-short/audio/`: timeline.py, sfx_gen.py, sfx.py, music.py, instruments.py, dsp.py, mix.py).
-   - Event table → synthesized SFX plus an original score ducked under the voice.
-   - Output: mix.wav (48 kHz, exact length), stems and cues.md.
-   - Lock the picture's time constants before the sound is made. Any later timing change means re-running the sound.
-9. **Look checks.** Run `node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5`.
-   - Set `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx` to render a sandbox copy.
-   - Make side-by-sides against reference frames with `python scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
-   - Send them to an Opus max verifier: 1-3 images, a ≤200-word verdict.
-10. **Final render.**
-    - `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333`
-    - Mux with `-map 0:v:0 -map 1:a:0` (Remotion writes a silent audio track).
-    - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
-    - Fix anything it finds, then run a deep Opus audit.
-11. **Deliver.** SendUserFile the final mp4, update memory, write notes.
+1. **Two-Mode Tonal Whiplash (The Core Formula):**
+   - **Comedy / Stage Mode (~75–80% of shots):** Clean, uncluttered pastel ice-cyan gradient (`#d2eef3` center → `#a8c6cc` edges, luma `0.83–0.89`), soft elliptical ground contact shadow (`#7a8c90`), no horizon clutter, flat cel colors, rounded chibi/cartoon proportions, exaggerated sweat drops, and crisp speech bubbles.
+   - **Sakuga / Dramatic Mode (~20–25% of shots):** Sudden switch to sharp angular anime anatomy, dark shadow blocks, ink hatching lines, low/dutch camera angles, and moody painted backdrops (e.g. `#040b25`→`#283a6a` power-up aura or `#3a527a`→`#e8d08e` clash sky).
+   - **Rule:** Every 2–3s epic sakuga build-up MUST pay off with an instant snap back to bright pastel comedy defeat.
 
-## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
-Start every new short from `templates/bridge/` (copy to `src/videos/<name>/`): the look lives in these values, the
-story lives in story.ts / build.ts layout / cast.ts roles. Opus max scores at the end: colour day 7, golden 5-6,
-lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (from 5/3/4/5/4/7/4/6 at the start).
-- **Light presets** (`lights.ts`, sun camera-relative and frozen per shot):
-  - day: az 75 / el 48, lit [1.58,1.5,1.33], shade [.30,.29,.36], lift [.05,.06,.11] (cool tint ONLY in shade), sky
-    top #3e7fd2 → horizon #b8d0ec, fog = horizon, 25→300 m, uSat 1.08, ~15 % blue haze past 60 m.
-  - golden: az 6 / el 7 (backlit low sun), key toward #FFB36B ×1.5, violet-blue shade (facade ≈ #444380), sky
-    #ffc47c → #8a6f8a, peach fog only past 50 m, sun disc #ffcf9e + bloom, contact blobs + real card shadows.
-- **Albedos** (`paint.ts`/`build.ts`): muted brick / cream / ochre / terracotta houses with plinth, cornice, sills,
-  hoods, door step, chimney + pot, heights 7 / 8.4 / 9.8 m; warm grey/beige stone (saturation −35 % from "storybook");
-  ochre wood deck C* ~51-58 with near-black seams; iron dark and desaturated. Never lemon, never lavender lit faces.
-- **Ink** (`ink.ts`): #030303, 5.1 px near (6 m) → 3.3 px far (90 m) at 1080x1920, creases ×0.8 from 35°, depth
-  jumps from 1 %, fog tint 0.3 only far; character cards on layer `NOINK` (they carry their own plum ink).
-- **Lens** (`lensblur.ts` + `dofAt` in story.ts): cInf px at 1080: hook/river CU 15-16, close-ups 12-14, MS 10-12,
-  park 7, golden sway 5, wides/aerials 0. Focus on the eyes of the front row.
-- **Post** (`Bridge.tsx`): ink → lens pre → lens main → bloom (thr 1.0, int .5, 6 levels, radius .6) → NEUTRAL tone
-  map → grade; MSAA 4. Film grain exists but is OFF (reference measures no grain; it quadruples the file size).
-- **Characters** (`toon.ts`/`cast.ts`/`cardshade.ts`): bean heads h/w .94, plum ink #241726, eyes .26 W apart, no blush,
-  14 expressions; adults 3.5 head-heights; walk bob 5 %, lean 1-7°, planted 0.8 m stride; blinks 0.5-2.3 s; tight
-  contact shadow ~.5 under the feet + sun-direction tail by day; golden rim inner only (never an offset outer copy).
-- **Camera** (`story.ts`): cuts on big jumps, smootherstep glides 18-40 f, every hold creeps (no static hold ≥4 f),
-  flip kicks decaying over 7 f on impacts, 4-4.6° rolls, foreground props (`FOREGROUND`) in ~1/3 of shots.
+2. **Bold Crisp Ink Linework:**
+   - Pure black ink (`#000000` / `#0a0a0a`) with variable weight: thicker outer silhouette (~4–6 px at 1080p) and thinner inner detail lines (~2–3 px at 1080p).
+   - Target ~4–6% dark ink ratio in normal scenes; up to 70–78% in dark aura / B&W impact frames.
 
-## Look targets (measured from the reference; see references/reports/)
-- **Ink:**
-  - World lines: about 3 px at 1080 wide, near-black #0b0a0c, nearly constant with distance. Silhouettes, depth jumps and normal creases only. No line on wall/floor joins or the horizon. Character cards are never outlined by the world ink.
-  - Character ink: dark plum #201628-#2f1d28, thicker on the bottom/shadow side.
-- **Colour:**
-  - Day median luma ~.57. Non-ink p5 ~.23 (no crushed blacks). Lit chroma C* p90 ~55. Day sky top ~#5e93d9, horizon 1.28x brighter.
-  - Golden: peach horizon #ffd08a, violet-blue shadows (never brown), backlit sun.
-- **Depth:**
-  - DOF on about 1/3 of screen time (CU, MS, inserts), cInf 10-16 px at 1080, focus on the eyes. Establishing and wide shots stay sharp.
-  - Fog = horizon colour, 25→420 m day, 20→360 m golden.
-  - Bloom only on HDR emissives: threshold 1.0.
-- **Camera:**
-  - Hard cuts on big jumps. Everything else is a smootherstep glide of 18-40 f, peak ≤ 25 px/f at 720p.
-  - Every hold pushes in 0.15-0.35 %/f, with 0.6 %/f on punch words.
-  - Rolls of 4-5°.
-  - No hand-held float. Impact shakes flip sign every frame and decay over 7 f.
-- **Characters:**
-  - About 3.5 head-heights tall, legs 1.4 HH.
-  - Stick limbs about 0.055 of head width, ink-dot hands.
-  - Bean head (h/w ~0.93, narrower chin, pointier crown).
-  - No blush or eye highlights. Faces at brightness ~.93.
-  - Walk bob 3-7 %, lean 1-7°, planted feet.
-  - Blinks every 0.5-2.3 s, lasting 4 f.
+3. **1–2 Frame B&W Impact Cuts:**
+   - On major hits, reversals, or scene transitions, insert **1–2 frames** of pure `#000000` / `#ffffff` graphic slashes, starbursts, or impact silhouettes instead of slow crossfades.
 
-## Look-match loop (how the bridge look was reached; reuse for any "make it look like X" pass)
-1. **Measure the reference first.** One analysis agent per topic (motion, depth, textures, characters, lighting, outlines, grade), each writing numbers, not adjectives, to `references/reports/<topic>.md`. Shared brief: `compare/CONTEXT.md`. Reports are the source of truth for every agent after.
-2. **Sandboxes, one owner per file.** Copy the project folder to `src/videos/<name>_{cam,world,mat,char,post}` with entries `src/sandboxes/<n>/index.tsx` (same `index.tsx` as main, only the import path changed). Ownership used for the bridge:
-   - cam: story.ts (camera keys, cuts, kicks, DOF table, foreground props)
-   - world: world.ts, lights.ts, shade.ts, grade.ts (sun, sky, fog, river, colour, grade)
-   - mat: paint.ts, build.ts (painted textures, buildings, props)
-   - char: toon.ts, cast.ts, cardshade.ts (character drawing, posing, card lighting, fx cards)
-   - post: ink.ts, Bridge.tsx, lensblur.ts (outline pass, composer, lens blur, bloom)
-   Agents only edit their own files in their own sandbox and render stills with `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx node scripts/bridge-stills.mjs out/<name>/<n>/x_ <frames> 0.5`.
-3. **Merge** with `python scripts/bridge_merge.py [cam,world,mat,char,post]` (backs main up to `backup/bridge_<time>/`, copies owned files only). Then `npx tsc --noEmit` (filter to the project folder), then **re-sync every sandbox from main** (`cp -f src/videos/<name>/* src/videos/<name>_<n>/`) before the next round.
-4. **Verify** with a fresh Opus max agent: side-by-side sheets (`python scripts/sbs_sheet.py out.jpg --ours a b --ref r1 r2`), score each area out of 10 (colour day / golden, lighting, ink, textures, characters, depth, composition) plus a numbered fix list with frame numbers. Map each fix to the file owner and resume that owner's agent with SendMessage (keeps its context). Bridge scores: round 1 5/3/4/5/4/7/4/6 → round 2 5/4/5/6/4/7/6/6 → round 3 see notes.
-5. Contracts between owners live in exported constants (e.g. `NOINK` layer from ink.ts, `dofAt`/`FOREGROUND` from story.ts, `LIGHTS`/`LOOK` from lights.ts). Changing a contract means telling every owner that reads it.
+4. **Minimal Stage, Maximum Expressiveness:**
+   - Do NOT draw busy rooms, furniture, or extra background crowds unless a prop is directly part of the gag (e.g., racket, flashlight, portal door).
+   - Add a minimal inked ground horizon (`#5a7882`) + dust/snow puffs **only** on landings, craters, or portal exits.
 
-## Gotchas
-- Kenney nature-kit materials are teal: recolour them by material name in build.ts.
-- Cameras end up inside houses: the sight-line culler in build.ts/world.ts removes anything blocking any camera ray.
-- Ink in the same merged effect pass as DOF gets overwritten. Ink must be its own pass before the blur.
-- Pixel-sized post parameters must scale with resolution: stills are at 0.5, the final at 1.333. R3F clamps dpr to ≥ 1, so `--scale 0.5` stills still render a 1080x1920 buffer.
-- **Disk:** every Remotion bundle copies `public/` (~1.3 GB) into `the temp folder\remotion-webpack-bundle-*` and never deletes it. 60+ GB filled the system drive during the bridge passes and a render died with ENOSPC. Always render with `export TEMP='<big drive>/remotion-tmp' TMP='<big drive>/remotion-tmp'` (bridge-stills.mjs sets it itself) and ask the user before deleting old bundle folders in the shared the temp folder (auto mode blocks the sweep). <big drive>/remotion-tmp fills too (~500 folders / 110 GB after the 4 bridge rounds): when a project is finished and nothing is rendering, delete its `remotion-webpack-bundle-*` and `puppeteer_dev_chrome_profile-*` folders there.
-- In JS strings write `"<big drive>/remotion-tmp"`, never `"<big drive>\remotion-tmp"` (`\r` becomes a carriage return).
-- Remotion writes a silent audio track: mux with `-map 0:v:0 -map 1:a:0`.
-- Sub-agents can't write report files in this harness: ask them for a ≤150-word final message and save it yourself to `out/<name>/<n>/REPORT.md`.
-- Scratch `.ts` files inside `out/` break `tsc`: name them `.txt`.
-- 2K renders run ~4 fps (≈10 min for 67 s). Stills at 0.5 take 3-8 s each after a ~40 s bundle.
-- Film grain at 2.5 % made the 2K file 910 MB instead of ~250 MB and will turn to mush on YouTube; the reference has none. Keep it off.
+5. **FX & Typography:**
+   - **Light beams:** Translucent warm yellow cone (`rgba(255, 240, 170, 0.35)`) tinting affected characters.
+   - **Speed lines:** Horizontal lines for side-fleeing; radial edge lines for panic, zoom-ins, and impacts.
+   - **Action FX:** Curved cyan/white smear arcs, 4-point impact stars, white oval shockwave rings, cracked craters, translucent wing-blur ovals.
+   - **Text & Captions:** Bold rounded sans-serif, **white fill with thick black outline**, placed in the upper-safe zone (above center action, never covering faces). Gadget/item reveals use a warm cream radial card (`#f5ebd6` → `#e6d7b9`) with foreground prop + top title.
 
-## Readability traps the verifier caught (check every new prop/shot for these)
-- **A swing drawn as one rope that disappears behind the kid reads as a HANGING.** Always two ropes to a wide plank
-  with the kid between them (`swingKid` in toon.ts), and a frame whose legs clear the arc (A-frame at each end).
-- Props or flotsam closer than ~2 m to a lens become huge cut-off blobs at the frame edge. When a camera moves, re-check
-  every prop near its new position (the river cameras moved into the floating hats).
-- A foreground bush cut by the frame edge reads as a "green ball"; a foreground prop must be recognisable or gone.
-- Flags: red + yellow star/diamond reads as Vietnam's. Use a period-correct flag (St George's cross for England 1831).
-- Painted signs lit by a side sun go grey-blue and unreadable: give the sign face an unlit material.
-- Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
-- Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
-- Flat holds read as freezes in QA (frozen span ≥12 f): every hold needs a creeping push-in.
+6. **Original, Copyright-Free Characters & High-Craft Art (Mandatory):**
+   - **NEVER copy or include copyrighted characters** (no Doraemon, Nobita, Suneo, Gian, or any third-party anime/cartoon IP).
+   - Take ONLY the **art style, linework, cel shading, expressions, and 2-mode comedy-sakuga contrast** from `references/frames/`.
+   - **High-Craft Character & Scene Art:** NEVER draw crude geometric boxes/circles for characters. Generate clean, expressive, hand-inked-style 2D character illustrations / keyframe scenes (using `image-generator` or high-detail layered artwork, **without baked-in text**) featuring organic anatomy, expressive faces/brows, layered hair, clothing folds, hands/fingers, and crisp 2-tone cel shading, then animate and composite them at 30 fps.
+
+7. **100% Dynamic Story-First Scenes (No Forced Reference Gags):**
+   - **NEVER copy specific props or gags from the reference frames** (e.g., do NOT force a "Big Light / flashlight" or "portal door" into a tech/history/mystery story where it doesn't belong).
+   - Every scene, prop, camera angle, and visual metaphor must be invented dynamically to fit **that specific story** while keeping the reference visual language (pastel stage, bold ink, sakuga close-ups, B&W impact cuts, speed lines).
+
+8. **Powerful 0–3s Hook & Fast Micro-Cut Pacing (Mandatory):**
+   - **0–3s Power Hook:** Start immediately on frame 1 with high visual energy and a gripping curiosity hook or shocking contrast — NEVER start with a slow static sitting shot.
+   - **Never Hold Any Shot Too Long:** Cut or switch framing/angle/action every **1.5–2.8 seconds** (never 5–12s on one shot!). Keep every single frame alive with smooth camera push-ins, pans, impact shakes, speed lines, sweat drops, or animated UI overlays.
+   - **Safe Wrapped Captions:** Always auto-wrap upper-safe captions within `<= 880 px` width (at 1080p) so text NEVER clips off left/right edges; highlight key punch words in accent gold/cyan.
+
+---
+
+## Production Pipeline (Template-Free)
+
+1. **Mandatory Reference Inspection (Before Every Video):**
+   - For **every new video**, ALWAYS read `references/FRAME_ANALYSIS.md` and `references/STYLE_BIBLE.md` first — never skip or rely on memory.
+   - Visually inspect representative frames in `references/frames/` (e.g., `frame_0001.png` for pastel stage, `frame_0009.png` for title card, `frame_0010.png` for light beam, `frame_0018.png` for B&W impact cut, `frame_0035.png` for sakuga aura, `frame_0045.png` for radial panic) so every scene matches the exact line weight, palette, shading, and framing.
+
+2. **High-Retention Story & Fast Micro-Cut Beat Sheet:**
+   - Open with an **explosive 0–3s curiosity hook** (shocking question, paradox, or visual cliffhanger) before explaining the setup.
+   - Structure the story into **12–16 fast micro-beats (1.5–2.8s each)** across the escalation ladder:
+     1. **0–3s Power Hook** (shocking claim + dramatic/high-contrast visual)
+     2. **Relatable Chaos / Problem** (fast escalation with multiple visual reactions)
+     3. **Breakthrough / Title Card** (warm cream radial reveal tailored to the topic)
+     4. **Core Mechanism / Conflict** (split visual, intense sakuga close-up, comedic setback)
+     5. **Climax Power-Up & Payoff** (dark navy sakuga aura → B&W impact cut → clean solution reveal)
+     6. **Punchy Twist / Takeaway** (memorable ending beat + radial speed-line payoff)
+   - Keep every spoken line tight and conversational; never let one shot linger passively.
+
+3. **Broadcast-Grade Storyteller Voice, BGM & SFX (In Isolated Output Folder):**
+   - **Expressive Storyteller Voice (`edge-tts` + Broadcast Polish):** Use `.venv/bin/edge-tts` (`hi-IN-MadhurNeural`, `hi-IN-SwaraNeural`, `en-IN-PrabhatNeural`, etc.) with **per-line dynamic rate & pitch modulation** so it sounds human and gripping — higher energy on hooks/climaxes (`+6%` to `+10%`), deeper/measured drop on suspense lines (`-3Hz` to `-5Hz`), and tight natural breaths (`0.10s–0.22s`, never long awkward silence).
+   - Polish voice with FFmpeg warm EQ + compression (`highpass=f=85,equalizer=f=210:t=q:w=1.2:g=2.5,equalizer=f=3200:t=q:w=1.5:g=2.0,acompressor=threshold=-18dB:ratio=3:attack=10:release=110`), and resample final mix cleanly to `48000 Hz`.
+   - **Lush Musical BGM & Filtered SFX (`scipy.signal`, No Harsh Beeps):**
+     - Use `scipy.signal` Butterworth lowpass/bandpass filters to synthesize warm, lush chord pads, felt-piano/bell motifs, subtle rhythmic pulse, and tension shifts during sakuga/suspense beats.
+     - Layer clean filtered SFX (soft air whooshes, mechanical clicks, sub-bass risers, deep impact booms, crystal chimes) with smooth sidechain speech ducking.
+   - Lock beat timings before rendering animation.
+
+4. **High-Craft Art Generation & 30 fps Compositing (`1080 × 1920`):**
+   - Generate high-craft, text-free 2D illustrations (`9:16`) in the exact `references/STYLE_BIBLE.md` look (using `image-generator` saved into the isolated project work folder, NEVER inside the skill folder).
+   - Composite at **full-bleed `1080×1920` (30 fps)** with continuous life: smooth camera push-ins/pans, impact shakes, animated speed lines, sweat drops, flying UI/props, 1–2 frame B&W impact cuts, and auto-wrapped upper-safe kinetic captions (`<= 880 px` width).
+   - Ensure every visual cut/reaction lands **0–3 frames before** its audio cue.
+
+5. **Visual QA & Mandatory Reference Comparison:**
+   - Extract sample frames from the rendered video (into a temporary/output directory, never inside the skill folder) and **visually compare them directly against `references/frames/`, `references/FRAME_ANALYSIS.md`, and `references/STYLE_BIBLE.md`**:
+     - Is the pastel stage clean (`#d2eef3`→`#aac6cc`, luma ~0.83–0.89)?
+     - Are ink outlines bold, crisp, and variable-weight (`#000000`)?
+     - Do sakuga close-ups have strong shadow blocks, hatching, and tonal contrast?
+     - Are B&W impact cuts sharp and 1–2 frames long?
+     - Are captions readable in the upper-safe zone without overlapping faces?
+   - If any frame looks flat, cluttered, or off-style compared to `references/frames/`, fix and re-render before finalizing.
+   - Mux final video + audio (`-c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac`) and verify no frozen/blank frames (other than intentional 1–2 frame B&W impact cuts).
+
+---
+
+## Workspace & Output Hygiene (Mandatory)
+
+- **Never save generated project artifacts inside the skill directory.** Do NOT write screenshots (`*.jpg`, `*.png`), transcripts/timings (`*_script_timing.json`, `script_*.txt`, `*.vtt`), voiceover chunks (`chunks*/`), test scripts/media (`test_*`), or intermediate/final audio & video (`*.mp3`, `*.wav`, `*.aac`, `*.mp4`, `build_*.py`, `render_*.py`, `generate_*.py`) into the skill root.
+- Always create a separate per-project output directory (or system temp/scratch directory) for working scripts, frames, audio stems, and renders.
+- Delete temporary screenshots, chunks, and transcripts once the final `.mp4` is verified and delivered.
+- Keep only the skill docs and `references/` clean inside this repository.
