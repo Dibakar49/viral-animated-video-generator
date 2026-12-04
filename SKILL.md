@@ -1,6 +1,6 @@
 ---
-name: animated-comedy-action-short
-description: Produce 30-90s vertical (9:16, 1080x1920) 2D anime-parody comedy-action animated shorts driven by 48 visual reference frames and a style bible. Use when the user asks to create an animated short, Instagram Reel, YouTube Short, viral explainer video, app promo animation, or 2D comedy-action story with expressive original characters, pastel stage comedy beats, sudden sakuga tonal shifts, B&W impact cuts, and broadcast-grade voiceover/BGM/SFX.
+name: ai-animated-shorts
+description: Produce 30-90s vertical (9:16, 1080x1920) 2D anime-parody comedy-action animated shorts driven by 48 visual reference frames and a style bible. Use when the user asks to create an AI animated short, Instagram Reel, YouTube Short, viral explainer video, app promo animation, or 2D comedy-action story with expressive original characters, pastel stage comedy beats, sudden sakuga tonal shifts, B&W impact cuts, and broadcast-grade voiceover/BGM/SFX.
 license: MIT
 metadata:
   author: Dibakar49
@@ -8,6 +8,7 @@ metadata:
   aspect_ratio: "9:16 (1080x1920)"
   fps: "30"
 tags:
+  - ai-animated-shorts
   - animation
   - animated-shorts
   - vertical-video
@@ -21,7 +22,7 @@ tags:
   - pycairo
 ---
 
-# 2D Anime-Parody Comedy-Action Short Studio
+# AI Animated Shorts — 2D Anime Comedy-Action Studio
 
 A reference-driven framework for producing high-retention, viral **30–90s vertical (9:16, `1080×1920`)** 2D animated shorts. Instead of rigid code templates, every visual decision is governed by the 48 analyzed reference frames in `references/frames/`, `references/FRAME_ANALYSIS.md`, and `references/STYLE_BIBLE.md`.
 

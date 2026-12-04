@@ -1,11 +1,11 @@
-# Animated Comedy-Action Short Studio
+# AI Animated Shorts — Agent Skill for 2D Comedy-Action Reels & YouTube Shorts
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-blue?style=flat-square)](./SKILL.md)
 [![Standard](https://img.shields.io/badge/Standard-AgentSkills.io-6e56cf?style=flat-square)](https://agentskills.io)
 [![Format](https://img.shields.io/badge/Video-1080×1920_@_30fps-ff5478?style=flat-square)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 
-A reference-driven **AI Agent Skill** for producing high-retention, viral **30–90s vertical (`9:16`, `1080×1920`, 30 fps) 2D anime-parody comedy-action shorts** for Instagram Reels, YouTube Shorts, and TikTok.
+A reference-driven **AI Agent Skill** (`ai-animated-shorts`) for producing high-retention, viral **30–90s vertical (`9:16`, `1080×1920`, 30 fps) 2D anime-parody comedy-action shorts** for YouTube Shorts, Instagram Reels, and TikTok.
 
 Instead of rigid code templates, every visual rule — pastel comedy staging, sudden heavy-inked **sakuga** close-ups, **1–2 frame B&W impact cuts**, speed lines, original cel-shaded characters, fast micro-cut pacing (`1.5–2.8s`), and broadcast audio — is governed directly by **48 analyzed reference frames** in [`references/frames/`](references/frames/) and [`references/STYLE_BIBLE.md`](references/STYLE_BIBLE.md).
 
@@ -28,16 +28,16 @@ Install directly using the open **Agent Skills CLI** (`npx skills`):
 
 ```bash
 # Interactive install (choose your coding agent)
-npx skills add Dibakar49/animated
+npx skills add Dibakar49/ai-animated-shorts
 
 # Install globally for Google Antigravity
-npx skills add Dibakar49/animated -a antigravity -g
+npx skills add Dibakar49/ai-animated-shorts -a antigravity -g
 
 # Install for Claude Code
-npx skills add Dibakar49/animated -a claude-code
+npx skills add Dibakar49/ai-animated-shorts -a claude-code
 
 # Install for Cursor
-npx skills add Dibakar49/animated -a cursor
+npx skills add Dibakar49/ai-animated-shorts -a cursor
 ```
 
 ### Manual Installation
@@ -46,11 +46,11 @@ Clone this repository directly into your agent's skills directory:
 
 | Agent | Project Path | Global Path |
 | :--- | :--- | :--- |
-| **Google Antigravity** | `.agents/skills/animated-comedy-action-short/` | `~/.gemini/antigravity/skills/animated-comedy-action-short/` |
-| **Claude Code** | `.claude/skills/animated-comedy-action-short/` | `~/.claude/skills/animated-comedy-action-short/` |
-| **Cursor** | `.cursor/skills/animated-comedy-action-short/` | `~/.cursor/skills/animated-comedy-action-short/` |
-| **GitHub Copilot** | `.github/skills/animated-comedy-action-short/` | `~/.copilot/skills/animated-comedy-action-short/` |
-| **OpenAI Codex** | `.codex/skills/animated-comedy-action-short/` | `~/.codex/skills/animated-comedy-action-short/` |
+| **Google Antigravity** | `.agents/skills/ai-animated-shorts/` | `~/.gemini/antigravity/skills/ai-animated-shorts/` |
+| **Claude Code** | `.claude/skills/ai-animated-shorts/` | `~/.claude/skills/ai-animated-shorts/` |
+| **Cursor** | `.cursor/skills/ai-animated-shorts/` | `~/.cursor/skills/ai-animated-shorts/` |
+| **GitHub Copilot** | `.github/skills/ai-animated-shorts/` | `~/.copilot/skills/ai-animated-shorts/` |
+| **OpenAI Codex** | `.codex/skills/ai-animated-shorts/` | `~/.codex/skills/ai-animated-shorts/` |
 
 ---
 
@@ -77,7 +77,7 @@ Once installed, trigger the skill naturally in your agent chat:
 ## Repository Structure
 
 ```text
-animated/
+ai-animated-shorts/
 ├── SKILL.md                          # Agent skill metadata & core production rules
 ├── README.md                         # Human documentation & install guide
 ├── LICENSE                           # MIT License
