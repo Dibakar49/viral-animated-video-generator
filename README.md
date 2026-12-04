@@ -19,7 +19,7 @@ Instead of stiff slideshows or repetitive templates, every shot follows a proven
 </p>
 
 > **Watch Full HD 1080×1920 @ 30fps Demo (with Expressive Voiceover, Synth BGM & SFX):**
-> Download [`viral-animated-video-generator-demo.mp4`](https://github.com/Dibakar49/viral-animated-video-generator/releases/latest) from the **[Latest GitHub Release (v2.0.0)](https://github.com/Dibakar49/viral-animated-video-generator/releases)**.
+> Download [`viral-animated-video-generator-demo.mp4`](https://github.com/Dibakar49/viral-animated-video-generator/releases/latest) from the **[Latest GitHub Release (v2.1.0)](https://github.com/Dibakar49/viral-animated-video-generator/releases)**.
 
 ---
 
@@ -67,7 +67,7 @@ npx skills add Dibakar49/viral-animated-video-generator -a cursor
 
 ### 2. Install From GitHub Release Package
 
-Download the pre-packaged release archive **`viral-animated-video-generator-v2.0.0.zip`** from **[Releases](https://github.com/Dibakar49/viral-animated-video-generator/releases)** and extract it into your agent's skills directory:
+Download the pre-packaged release archive **`viral-animated-video-generator-v2.1.0.zip`** from **[Releases](https://github.com/Dibakar49/viral-animated-video-generator/releases)** and extract it into your agent's skills directory:
 
 | AI Agent | Project-Level Path | Global Path |
 | :--- | :--- | :--- |
@@ -139,12 +139,19 @@ viral-animated-video-generator/
 ├── SKILL.md                              # Agent skill metadata, triggers & production rules
 ├── README.md                             # Documentation, demo preview & installation guide
 ├── package.json                          # Agent Skills / Node package metadata
-├── pyproject.toml                        # Python packaging & rendering dependencies
+├── pyproject.toml                        # Python packaging & CLI entrypoints (viral-qa)
+├── .gitattributes                        # Linguist config for clean Python language stats
 ├── LICENSE                               # MIT License
 ├── .gitignore                            # Excludes virtualenvs, renders & temp artifacts
 ├── .github/
 │   └── workflows/
-│       └── validate-skills.yml           # CI validation for SKILL.md & markdown links
+│       └── validate-skills.yml           # CI validation for scripts/, SKILL.md & links
+├── scripts/
+│   ├── __init__.py
+│   ├── voice_studio.py                   # Edge-TTS per-line synthesizer & FFmpeg broadcast EQ
+│   ├── audio_dsp.py                      # scipy.signal musical BGM, filtered SFX & ducking
+│   ├── render_engine.py                  # Style-Bible pycairo primitives & kinetic captions
+│   └── qa_verify.py                      # ffprobe, luma & ink-ratio verification CLI
 ├── assets/
 │   └── demo-preview.gif                  # Animated showcase preview for README
 └── references/
@@ -169,7 +176,7 @@ viral-animated-video-generator/
 
 ## Keywords & Discovery
 
-`viral animated video generator` • `ai animated shorts generator` • `youtube shorts automation` • `instagram reels animation` • `2d anime comedy action` • `agent skills` • `skills.sh` • `claude code skill` • `antigravity skill` • `cursor skill` • `sakuga animation` • `pycairo 2d animation` • `edge-tts storytelling` • `ffmpeg vertical video`
+`viral animated video generator` • `ai video generator` • `ai animated shorts` • `youtube shorts automation` • `instagram reels automation` • `tiktok video generator` • `text to video` • `2d anime animation` • `agent skills` • `skills.sh` • `claude code skill` • `antigravity skill` • `cursor skill` • `github copilot skill` • `python animation` • `ffmpeg`
 
 ---
 

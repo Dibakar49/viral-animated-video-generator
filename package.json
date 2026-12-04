@@ -1,7 +1,7 @@
 {
   "name": "viral-animated-video-generator",
-  "version": "2.0.0",
-  "description": "Reference-driven AI Agent Skill for generating viral 30-90s vertical (9:16, 1080x1920) 2D anime-parody comedy-action shorts, YouTube Shorts, and Instagram Reels with original characters, sakuga tonal shifts, Edge-TTS voiceover, and FFmpeg/pycairo compositing.",
+  "version": "2.1.0",
+  "description": "Reference-driven AI Agent Skill & Python toolkit for generating viral 30-90s vertical (9:16, 1080x1920) 2D anime-parody comedy-action shorts, YouTube Shorts, and Instagram Reels with original characters, sakuga tonal shifts, Edge-TTS voiceover, and FFmpeg/pycairo compositing.",
   "keywords": [
     "viral-animated-video-generator",
     "agent-skills",
@@ -31,6 +31,7 @@
     "SKILL.md",
     "README.md",
     "LICENSE",
+    "scripts/",
     "references/",
     "assets/"
   ]

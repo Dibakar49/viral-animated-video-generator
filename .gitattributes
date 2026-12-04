@@ -1,0 +1,4 @@
+# Ensure GitHub Linguist highlights Python cleanly as the primary language
+scripts/*.py linguist-detectable=true
+references/** linguist-documentation
+assets/** linguist-generated

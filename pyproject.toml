@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "viral-animated-video-generator"
-version = "2.0.0"
-description = "Reference-driven AI Agent Skill for generating viral 30-90s vertical (1080x1920) 2D anime comedy-action shorts with Edge-TTS voiceover, scipy DSP audio, and pycairo/FFmpeg 30fps compositing."
+version = "2.1.0"
+description = "Reference-driven AI Agent Skill & Python toolkit for generating viral 30-90s vertical (1080x1920) 2D anime comedy-action shorts with Edge-TTS voiceover, scipy DSP audio, and pycairo/FFmpeg 30fps compositing."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -30,6 +30,12 @@ dependencies = [
   "pillow>=10.0.0",
   "pycairo>=1.25.0"
 ]
+
+[project.scripts]
+viral-qa = "scripts.qa_verify:main"
+
+[tool.setuptools]
+packages = ["scripts"]
 
 [project.urls]
 Homepage = "https://github.com/Dibakar49/viral-animated-video-generator"

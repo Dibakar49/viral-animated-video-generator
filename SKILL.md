@@ -4,7 +4,7 @@ description: Viral Animated Video Generator — produce 30-90s vertical (9:16, 1
 license: MIT
 metadata:
   author: Dibakar49
-  version: "2.0.0"
+  version: "2.1.0"
   aspect_ratio: "9:16 (1080x1920)"
   fps: "30"
 tags:
